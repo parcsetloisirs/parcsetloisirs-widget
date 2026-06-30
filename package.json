@@ -1,0 +1,13 @@
+{
+  "name": "parcsetloisirs-widget",
+  "version": "1.0.0",
+  "description": "Badge embarquable (note, avis) d'un parc de loisirs - parcsetloisirs.fr",
+  "main": "widget.js",
+  "files": ["widget.js"],
+  "scripts": {
+    "demo": "npx serve demo"
+  },
+  "keywords": ["widget", "embed", "parcs", "loisirs", "badge", "avis"],
+  "license": "MIT",
+  "homepage": "https://www.parcsetloisirs.fr"
+}

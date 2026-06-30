@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Démo - widget Parcs &amp; Loisirs</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #faf7f2;
+        color: #1a2b22;
+        margin: 0;
+        padding: 40px 20px;
+      }
+      .wrap { max-width: 760px; margin: 0 auto; }
+      h1 { font-size: 24px; }
+      .badges { display: flex; flex-wrap: wrap; gap: 24px; margin: 24px 0 40px; }
+      pre {
+        background: #1c2a24;
+        color: #f3f4f1;
+        padding: 16px;
+        border-radius: 12px;
+        overflow: auto;
+        font-size: 13px;
+      }
+      .muted { color: #6b7a72; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Widget « badge de parc » - démo</h1>
+      <p class="muted">
+        Remplacez <code>data-psl-park</code> par le slug d'un parc. Thème clair / sombre via
+        <code>data-psl-theme</code>.
+      </p>
+
+      <div class="badges">
+        <!-- Thème clair -->
+        <a href="https://www.parcsetloisirs.fr/parc/akoatys" data-psl-park="akoatys" rel="noopener"
+          >Akoatys - avis et note sur Parcs &amp; Loisirs</a
+        >
+        <!-- Thème sombre -->
+        <a
+          href="https://www.parcsetloisirs.fr/parc/antibes-land"
+          data-psl-park="antibes-land"
+          data-psl-theme="dark"
+          rel="noopener"
+          >Antibes Land - avis et note sur Parcs &amp; Loisirs</a
+        >
+      </div>
+
+      <h2>Code d'intégration</h2>
+      <pre>&lt;a href="https://www.parcsetloisirs.fr/parc/akoatys" data-psl-park="akoatys" rel="noopener"&gt;
+  Akoatys - avis et note sur Parcs &amp;amp; Loisirs
+&lt;/a&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/USER/parcsetloisirs-widget@v1/widget.js" async&gt;&lt;/script&gt;</pre>
+
+      <p class="muted">
+        Test local : ajoutez <code>data-psl-api="http://localhost:3001"</code> sur le
+        <code>&lt;div&gt;</code> et servez cette page (ex. <code>npx serve</code>).
+      </p>
+
+      <!-- En local, on charge le widget du dossier parent et on pointe l'API en localhost. -->
+      <script>
+        // Pour la démo locale : si on est en file:// ou localhost, on pointe l'API en localhost:3001.
+        if (/^(file:|http:\/\/localhost)/.test(location.href)) {
+          document.querySelectorAll("a[data-psl-park]").forEach(function (el) {
+            if (!el.getAttribute("data-psl-api")) el.setAttribute("data-psl-api", "http://localhost:3001");
+          });
+        }
+      </script>
+      <script src="../widget.js" async></script>
+    </div>
+  </body>
+</html>
