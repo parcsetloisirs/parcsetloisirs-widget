@@ -10,6 +10,7 @@
  * Options (attributs sur le <div>) :
  *   data-psl-park   : slug du parc (obligatoire)
  *   data-psl-theme  : "light" (défaut) | "dark"
+ *   data-psl-photo  : "true" (défaut, affiche la photo si dispo) | "false"
  *   data-psl-api    : base d'API (défaut https://www.parcsetloisirs.fr) - pour tests
  *
  * SEO : le lien vers la fiche est un vrai <a href> dans le DOM de la page
@@ -39,7 +40,7 @@
     return out;
   }
 
-  function cardHtml(d, theme) {
+  function cardHtml(d, theme, showPhoto) {
     var dark = theme === "dark";
     var bg = dark ? "#1c2a24" : "#ffffff";
     var fg = dark ? "#f3f4f1" : "#1a2b22";
@@ -48,9 +49,10 @@
     var accent = "#FF6B35"; // coral
     var star = "#F5A623";
     var rating = typeof d.rating === "number" ? d.rating : 0;
-    var img = d.image
-      ? '<div class="img" style="background-image:url(' + JSON.stringify(d.image) + ')"></div>'
-      : "";
+    var img =
+      showPhoto && d.image
+        ? '<div class="img" style="background-image:url(' + JSON.stringify(d.image) + ')"></div>'
+        : "";
 
     return (
       "<style>" +
@@ -106,7 +108,7 @@
     );
   }
 
-  function build(el, d, theme) {
+  function build(el, d, theme, showPhoto) {
     // `el` EST le <a href> statique écrit dans le HTML du partenaire : c'est
     // LUI le backlink crawlable (présent dans le source, vu par tous les
     // moteurs/outils même sans exécuter le JS). On le conserve et on remplace
@@ -121,7 +123,7 @@
     el.textContent = ""; // retire le texte de repli, conserve le href
     var host = document.createElement("div");
     el.appendChild(host);
-    host.attachShadow({ mode: "open" }).innerHTML = cardHtml(d, theme);
+    host.attachShadow({ mode: "open" }).innerHTML = cardHtml(d, theme, showPhoto);
   }
 
   function render(el) {
@@ -130,13 +132,15 @@
     var slug = el.getAttribute("data-psl-park");
     if (!slug) return;
     var theme = el.getAttribute("data-psl-theme") || "light";
+    // data-psl-photo : "false" masque la photo. Défaut = afficher (si dispo).
+    var showPhoto = el.getAttribute("data-psl-photo") !== "false";
     var api = (el.getAttribute("data-psl-api") || DEFAULT_API).replace(/\/$/, "");
     fetch(api + "/api/widget/park/" + encodeURIComponent(slug))
       .then(function (r) {
         return r.json();
       })
       .then(function (d) {
-        if (d && d.ok) build(el, d, theme);
+        if (d && d.ok) build(el, d, theme, showPhoto);
       })
       .catch(function () {
         /* silencieux : on n'affiche rien si l'API est indisponible */

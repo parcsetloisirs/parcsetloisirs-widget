@@ -24,6 +24,7 @@ Remplacez `akoatys` par le slug du parc (celui de l'URL `parcsetloisirs.fr/parc/
 | `href`           | URL de la fiche        | -                               | **le backlink** (mettre l'URL fiche)  |
 | `data-psl-park`  | slug du parc           | -                               | **obligatoire**                       |
 | `data-psl-theme` | `light` \| `dark`      | `light`                         | thème de la carte                     |
+| `data-psl-photo` | `true` \| `false`      | `true`                          | affiche la photo du parc (si dispo)   |
 | `data-psl-api`   | URL                    | `https://www.parcsetloisirs.fr` | base d'API (tests / self-host)        |
 
 ## Comment ça marche
